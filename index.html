@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetBoss Furniture & Landscape</title>
+  </head>
+  <body>
+    <!--A semantic section element grouping the full-screen hero banner at the top. Using section instead of a plain div tells the browser and screen readers that this is a distinct thematic part of the page. class="hero" hooks up all the .hero CSS layering rules we will write above.-->
+    <section class="hero">
+      <!--Plays a silent background video on a loop automatically. autoplay starts it on load, muted turns off sound (browser block autoplay with sound), loop repeats it forever, and playsinline lets it play inside the page on iPhones instead of jumping to full-screen. -->
+      <video autoplay muted loop playsinline>
+        <!--Points to the actual video file inside the video/ folder and tells the browser its format (video/mp4). If the folder name of filename is misspelled, the video stays blank and only the dark film shows. Using a seperate source tag lets you list backup formats if needed. -->
+        <source src="video/" type="video/mp4" />
+        <!--Fallback text shown ONLY if a very old browser cannot play HTML5 video elements at all. Modern browsers hide this sentence completely while the video works. Including fallback text is good practice so visitors are never left starting at an unexplained empty box.-->
+      </video>
+
+      <!--A div is a plain container box with no special meaning of its own. We use it here to group the headline, intro text, and buttons together so .hero-content CSS can center the whole group and place it on layer 2 (above the video and dark film).-->
+      <div class="hero-content">
+        <!--h1 is the main, most important heading on the entire page. Search engines and screen readers use it to understand the page's main topic. Best practice is to use only one h1 per page, then step down to h2 and h3 for smaller sections below.-->
+        <h1>Your Place for Everything Furniture and Landscape</h1>
+        <!--A paragraph (p) for the short subtitle under the main headline. It briefly explains what the company does in one clear sentence. Our .hero-content p CSS caps its width at 600px and centers it so it stays easy to read over the moving video.-->
+        <p>
+          We design and create inviting outdoor environments for your home and
+          gatherings.
+        </p>
+
+        <!--Another div container that wraps the 1 action links together. class="hero-buttons"  turns on Flexbox so the button lines up along the main axis, stays centered, keeps a 16px gap, and wraps neatly on a new line on narrow phone screens.-->
+        <div class="hero-buttons">
+          <!--The a (anchor) element creates a clickable link. href(hypertext reference)="#cards" is an in-page jump link: the # targets the element with id="cards" lower down on this page. class="btn" styles the link to look like a frosted-white pill button.-->
+          <a href="#cards" class="btn">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!--The services/card section below the hero. id="cards" gives this section a unique name on the page so the "Learn More" button (href="#cards") knows exactly where to jump to- class="card-section" applies the light gray background and generous padding from the CSS.-->
+    <section id="cards" class="card-section">
+      <!--h2 is a level-2 heading, one step below the page's main h1. Using h1 -> h2 -> h3 in order gives the page a clear outline that helps both sighted readers and screen-reader users jump between sections easily.-->
+      <h2>Our Featured Services</h2>
+    </section>
+  </body>
+</html>
