@@ -37,6 +37,51 @@
     <section id="cards" class="card-section">
       <!--h2 is a level-2 heading, one step below the page's main h1. Using h1 -> h2 -> h3 in order gives the page a clear outline that helps both sighted readers and screen-reader users jump between sections easily.-->
       <h2>Our Featured Services</h2>
+      <!--The grid wrapper that holds all four service cards. class="card-container" turns on CSS Grid so the four cards below arrange into automatic columns (at least 260px each) with a 30px gap, centered inside a 1200px max width.-->
+      <div class="card-container">
+        <!--Card 1: each card is a self-contained white tile with a photo, a title, a short description, and a "Read More" button. class="card" gives it rounded corners, a soft shadow, and the scroll-in animation controlled by JavaScript at the bottom of this file.-->
+        <div class="card">
+          <!--Displays a photo from images/ folder. img is a self-closing tag with no closing </img>. The alt attribute describes the picture in plain words for screen readers and shows up on screen if the image file is missing or fails to load.-->
+          <img src="image/" alt="Shrubs and Plants" />
+          <!--Groups the text and button inside the card so .card-content can add 20px of inner padding around the words without shrinking the edge-to-edge photo right above it.-->
+          <div class="card-content">
+            <!--h3 is a level-3 heading, one step below the section's h2. It names this specific service card so visitors can scan all four offerings quickly.-->
+            <h3>Shrubs and Plants</h3>
+            <!--A short description describing what this service includes. Keeping card descriptions to one or two sentences helps all four cards stay roughly the same height in the grid.-->
+            <p>
+              Carefully selected greenery and flowering plants to bring life and
+              color to your outdoor spaces.
+            </p>
+            <!--A placeholder link styled as a blue button by .card-content a. href="#" means "stay on this page for now" because the detail page has not been built. In a real furniture website you would swap "#" for a real page address like for example "shrubs.html".-->
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!--Card 2-->
+        <div class="card">
+          <img src="image/" alt="Backyard Coverings" />
+          <div class="card-content">
+            <h3>Backyard Coverings</h3>
+            <p>
+              Pergolas, shade sails, and patio covers that transform your
+              backyard into a comfortable retreat.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+        <!--Card 3-->
+        <div class="card">
+          <img src="image/" alt="Ambience and Lighting" />
+          <div class="card-content">
+            <h3>Ambience and Lighting</h3>
+            <p>
+              Strategic outdoor lighting to create the perfect mood for evening
+              gatherings and relaxation.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+      </div>
     </section>
   </body>
 </html>
