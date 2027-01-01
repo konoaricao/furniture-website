@@ -4,6 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VetBoss Furniture & Landscape</title>
+    <style>
+      /* The star (*) is the universal selector: it matches every element on the page. Browsers add their own default spacing around headings and paragraphs, which looks slightly different in Chrome, Safari, and Edge. This reset clears those defaults so we start from a clean, even slate. */
+      * {
+        /* Removes all default outer space (magin) around every element. Without this, the page often has an unwanted white border around the edges and surprise gaps above headings. Clearing margin here lets us add exact spacing only where we want it later. */
+        margin: 0;
+        /* Removes all default inner space (padding) inside every element. Lists, buttons, and inputs come with built-in padding that varies by browser. Setting padding to 0 keeps every box predictable until we choose our own padding on each section. */
+        padding: 0;
+        /* Makes width and height include an element's padding and brorder. Without border-box, adding padding makes a 100%-wide box grow wider than the screen and causes sideways scrolling. With it, a box that says width: 100% stays cleanly at 100% no matter its padding. */
+        box-sizing: border-box;
+        /* Styles the hero: the big full-screen banner at the top of the page. A hero grabs attention first with a headline, video, and action buttons. Everything inside .hero (video, dark film, and text) will layer together inside this single box. */
+        .hero {
+          /* Turns this box into the anchor for any positioned layers inside it. Later, the video and dark film use position: absolute to fill .hero. Without position: relative here, those inner layers would line up against the whole browser window instead of staying inside the hero. */
+          position: relative;
+          /* Stretches the hero across 100% of the available screen width. Paired with 100vh (viewport height) below, this makes the banner fill the whole opening view from edge to edge with no side gaps. Without width: 100%, a block could shrink if its parent changed */
+          width: 100vh;
+          /* Sets the hero height to 100vh, meaning 100% of the viewport height. "Viewport" is the visible part of the browser window right now. Using 100vh makes the banner fill the entire screen on a laptop or phone. Without it, the hero would only be as tall as the text inside. */
+          height: 100vh;
+          /* Clips and hides anything that spills past the edges of the hero box. Because the background video scales up to cover the whole banner, its extra edges would otherwise poke out over the section below. overflow: hidden keeps the hero's bottom edge crisp and clean. */
+          overflow: hidden;
+      }
+      /* Targets the video element inside the .hero box (a descendant selector). This places the background video on the bottom layer so the dark film and white text can sit cleanly on top of it. Only videos inside .hero get these rules; other videos stay untouched. */
+      .hero video {
+      /* Takes the video out of normal page flow and pins it inside .hero. Normal elements stack one below the other, which would push the headline off the video. Absolute positioning lets the video sit behind the text as a true background layer. */
+      position: absolute;
+      /* Pins the video's top-left corner to the exact top-left of .hero. 0 means zero pixels away from the top edge and zero from the left. Without top: 0and left: 0, the video could sit offset inside the banner and leave empty stripes showing around the edges. */
+      top: 0;
+      left: 0;
+      /* Forces the video to be at least as wide and tall as the hero box. Using min-width and min-height guarantees the video never leaves blank gaps on very wide or very tall screens. If the video is larger than the box, overflow: hidden on .hero trims the extra parts. */
+      min-width: 100%;
+      min-height: 100%;
+      /* Scales the video to fill the whole box while keeping its natural shape. It trims a bit of the edges rather than squishing or stretching the picture. Without object-fit: cover, the video would either distort or show ugly black bars on the sides. */
+      object-fit: cover;
+      /* Sets the stacking layer (z-index) to 0, the bottom of our three layers. Higher z-index numbers sit in front of lower numbers, like stacked sheets of paper. Putting the video at 0 ensures the dark film (1) and the headline text (2) always stays visible in front of it. */
+      z-index: 0;
+      }
+      /* ::before (::before is a psuedo-element)creates an extra virtual layer inside .hero without adding HTML. We use it as a dark, see-through film between the video and the text. Without this dark tint, bright parts of the video would wash out the white headline and make the words hard to read. */
+      .hero::before {
+        /* Tells the browser to actually create the ::before layer, even if empty. Without content: "", the ::before layer never appears at all. The next lines pin it to the top-left corner of .hero so it lines up directly over the background video. */
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    </style>
   </head>
   <body>
     <!--A semantic section element grouping the full-screen hero banner at the top. Using section instead of a plain div tells the browser and screen readers that this is a distinct thematic part of the page. class="hero" hooks up all the .hero CSS layering rules we will write above.-->
@@ -11,7 +55,7 @@
       <!--Plays a silent background video on a loop automatically. autoplay starts it on load, muted turns off sound (browser block autoplay with sound), loop repeats it forever, and playsinline lets it play inside the page on iPhones instead of jumping to full-screen. -->
       <video autoplay muted loop playsinline>
         <!--Points to the actual video file inside the video/ folder and tells the browser its format (video/mp4). If the folder name of filename is misspelled, the video stays blank and only the dark film shows. Using a seperate source tag lets you list backup formats if needed. -->
-        <source src="video/" type="video/mp4" />
+        <source src="videos/hero-furniture-bg13.mp4" type="video/mp4" />
         <!--Fallback text shown ONLY if a very old browser cannot play HTML5 video elements at all. Modern browsers hide this sentence completely while the video works. Including fallback text is good practice so visitors are never left starting at an unexplained empty box.-->
       </video>
 
@@ -42,7 +86,7 @@
         <!--Card 1: each card is a self-contained white tile with a photo, a title, a short description, and a "Read More" button. class="card" gives it rounded corners, a soft shadow, and the scroll-in animation controlled by JavaScript at the bottom of this file.-->
         <div class="card">
           <!--Displays a photo from images/ folder. img is a self-closing tag with no closing </img>. The alt attribute describes the picture in plain words for screen readers and shows up on screen if the image file is missing or fails to load.-->
-          <img src="image/" alt="Shrubs and Plants" />
+          <img src="images/Image20261231180840.jpg" alt="Shrubs and Plants" />
           <!--Groups the text and button inside the card so .card-content can add 20px of inner padding around the words without shrinking the edge-to-edge photo right above it.-->
           <div class="card-content">
             <!--h3 is a level-3 heading, one step below the section's h2. It names this specific service card so visitors can scan all four offerings quickly.-->
@@ -59,7 +103,7 @@
 
         <!--Card 2-->
         <div class="card">
-          <img src="image/" alt="Backyard Coverings" />
+          <img src="images/Image20261231180850.jpg" alt="Backyard Coverings" />
           <div class="card-content">
             <h3>Backyard Coverings</h3>
             <p>
@@ -71,7 +115,10 @@
         </div>
         <!--Card 3-->
         <div class="card">
-          <img src="image/" alt="Ambience and Lighting" />
+          <img
+            src="images/Image20261231180859.jpg"
+            alt="Ambience and Lighting"
+          />
           <div class="card-content">
             <h3>Ambience and Lighting</h3>
             <p>
@@ -81,7 +128,102 @@
             <a href="#">Read More</a>
           </div>
         </div>
+        <!--Card 4-->
+        <div class="card">
+          <img src="images/Image20261231180811.jpg" alt="Walking Paths " />
+          <div class="card-content">
+            <h3>Walking Paths</h3>
+            <p>
+              Beautifully laid pathways using natural stone, pavers, and
+              creative landscape design.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!--A semantic footer element for the bottom portion of the webpage. Footers usually hold copyright notices, contact links, or legal info. Using footer instead of a plain div helps screen readers jump straight to the bottom information, and class="footer" applies the dark bar CSS.-->
+    <footer class="footer">
+      <!--Displays the copyright line. &copy; is HTML entity that renders the copyright symbol, and &amp; renders "&". The empty span with id="year" is a placeholder spot that the JavaScript fills with the current year automatically so the copyright never goes out of date.-->
+      <p>
+        &copy; <span id="year"></span> VetBoss Furniture &amp; Landscape. All
+        rights reserved.
+      </p>
+    </footer>
+    <script>
+      // Finds every link on the page whose href starts with # (like #cards)
+      // and loops through them one by one using forEach.
+      // This lets us upgrade plain in-page jump links into smooth scrolling
+      // without having to write separate code for each link.
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        // Listens for a mouse click or tap on this link. When clicked, the
+        // browser runs the function below and passes event details in "e".
+        // Without an event listener, the script would run once on load instead
+        // of waiting for the visitor to click.
+        anchor.addEventListener("click", function (e) {
+          // Stops the browser's default instant jump to the # section.
+          // Without e.preventDefault(), the page would snap down abruptly
+          // before our smooth scroll animation even gets a chance to run.
+          e.preventDefault();
+          // Reads this link's href value (such as "#cards") and searches the
+          // page for the matching element with that id.
+          // Storing the result in a variable named target lets us check if it
+          // exists before trying to scroll to it.
+          var target = document.querySelector(this.getAttribute("href"));
+          // Checks that a matching section was actually found on the page.
+          // This safety check prevents a JavaScript error if a placeholder link
+          // like href="#" does not point to any real section id.
+          if (target) {
+            // Scrolls the browser window gently down to the target section
+            // instead of snapping there in one frame. Smooth scrolling helps
+            // visitors see where they landed on the page so they do not lose
+            // their place.
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+      // Collects every element with class="card" into a list called cards.
+      // We save this list once so the reveal function below can check each
+      // card's position as the visitor scrolls down the page.
+      var cards = document.querySelectorAll(".card");
+      // Defines a reusable function named revealCards that checks whether each
+      // card has scrolled into view. Remember from CSS that cards start hidden
+      // (opacity: 0) and 40px low until this function adds the "show" class.
+      function revealCards() {
+        // Calculates a trigger line 85% of the way down the visible screen
+        // (window.innerHeight is the screen height in pixels). Triggering at
+        // 85% makes cards fade in just after they enter the bottom of the view,
+        // rather than waiting until the user scrolls all the way past them.
+        var triggerBottom = window.innerHeight * 0.85; // Loops through every card in our list one at a time.
+        // For each card, we measure how close it is to the top of the screen
+        // and decide whether it is time to reveal it.
+        cards.forEach(function (card) {
+          // Measures how many pixels the top edge of this card is from the top
+          // of the browser window right now. As you scroll down, cardTop gets
+          // smaller and smaller until it crosses our 85% trigger line.
+          var cardTop = card.getBoundingClientRect().top;
+          // If the card's top edge is above the 85% trigger line, it is visible
+          // on screen. We then add class="show" so CSS smoothly slides it up
+          // and fades its opacity from 0 to 1.
+          if (cardTop < triggerBottom) {
+            // Adds the "show" class to this card (making it class="card show").
+            // That triggers our .card.show CSS rule, which sets opacity to 1
+            // and translateY back to 0 over 0.6 seconds.
+            card.classList.add("show");
+          }
+        });
+      }
+      // Runs revealCards every time the visitor scrolls the page, and also
+      // runs it once right away when the page first loads (so any cards already
+      // on screen appear immediately without waiting for a scroll).
+      window.addEventListener("scroll", revealCards);
+      revealCards();
+      // Finds the empty <span id="year"> in the footer and writes the current
+      // four-digit year into it using JavaScript's built-in Date object.
+      // Because it checks the computer's clock automatically, the copyright
+      // year updates itself every January without editing the HTML.
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>
